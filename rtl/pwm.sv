@@ -2,12 +2,13 @@
 
 // PWM generator: free-running counter + comparator.
 // pwm_out is high while counter < duty.
-module pwm(input clk,
-           input reset,
-           input [7:0] duty,
-           output reg pwm_out);
+module pwm #(parameter WIDTH = 8) (
+            input   clk,
+            input   reset,
+            input   [WIDTH-1:0] duty,
+            output  reg pwm_out);
 
-    reg [7:0] counter;
+    reg [WIDTH-1:0] counter;
 
     always @(posedge clk) begin
         if (reset) begin
