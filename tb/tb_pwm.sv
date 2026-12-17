@@ -17,8 +17,12 @@ module tb;
 
 
     // ---------------- DUT -----------------------
-    pwm pwm_test(.clk(clk), .reset(reset),
-                 .duty(duty), .pwm_out(pwm_out));
+    pwm #(.WIDTH(WIDTH)) dut (
+        .clk    (clk),
+        .reset  (reset),
+        .duty   (duty),
+        .pwm_out(pwm_out)
+    );
 
     always #5 clk = ~clk;   // 100 MHz clock
 
@@ -77,6 +81,8 @@ module tb;
             $display("%0d OF %0d TESTS FAILED", errors, tests);
         $display("--------------------------------");
 
+        // Non-zero exit code on failure, so make and CI detect it
+        if (errors != 0) $fatal(1);
         $finish;
     end
 
