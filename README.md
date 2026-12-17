@@ -38,7 +38,7 @@ gtkwave dump.vcd    # view the waveforms
 make clean          # remove generated files
 ```
 
-The testbench measures the high time over one full period for several duty values, including 0 and the maximum. It prints PASS/FAIL for each one and exits with an error if any test fails.
+The testbench measures the high time over one full period for several duty values, including 0 and the maximum, and checks that a mid-period `duty` change only takes effect in the next period. It prints PASS/FAIL for each one and exits with an error if any test fails.
 
 Or paste both files into [EDA Playground](https://www.edaplayground.com) with Icarus Verilog.
 
@@ -64,6 +64,6 @@ Or paste both files into [EDA Playground](https://www.edaplayground.com) with Ic
 - [x] Parameterizable width (`WIDTH`)
 - [ ] Prescaler for configurable PWM frequency (e.g. 20 kHz)
 - [x] Makefile
-- [ ] GitHub Actions CI
+- [x] GitHub Actions CI
 - [x] Latch `duty` at the start of each period
 - [x] Synthesis results with Yosys (FFs / LUTs)
